@@ -1,0 +1,505 @@
+/* ==== Base & Theme Variables =========================================== */
+* { box-sizing: border-box; }
+
+:root {
+  --primary: #ee2b6c;
+  --gold: #d4af37;
+  --gold-2: #f0c040;
+  --lavender: #e6e6fa;
+
+  --bg: #121212;
+  --panel: #1c1c1c;
+  --card: #1d1d1d;
+  --card-2: #0f0f0f;
+  --line: #2d2d2d;
+  --line-2: #333;
+  --muted: #aaa;
+  --muted-2: #ccc;
+  --ink: #f4f4f4;
+
+  --accent-rose: rgba(238, 43, 108, 0.14);
+  --accent-pink-veil: rgba(238, 43, 108, 0.08);
+  --backdrop: blur(10px) saturate(120%);
+
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --radius-xl: 18px;
+
+  --shadow-soft: 0 6px 18px rgba(238, 43, 108, 0.18);
+  --shadow-card: 0 8px 22px rgba(0,0,0,0.28);
+  --shadow-ring: 0 0 0 3px rgba(238, 43, 108, 0.32);
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: #fdfafa;
+  color: #1f1f1f;
+  min-height: 100vh;
+}
+
+#root { min-height: 100vh; }
+
+/* update color tokens for light aesthetic */
+:root {
+  --bg: #fff;
+  --panel: #fff;
+  --card: #fff;
+  --card-2: #fbfafc;
+  --line: #eee;
+  --line-2: #e3e3e8;
+  --muted: #6f6f7d;
+  --muted-2: #8c8c9d;
+  --ink: #1f1f25;
+  --accent-rose: rgba(238, 43, 108, 0.12);
+  --accent-pink-veil: rgba(238, 43, 108, 0.1);
+  --shadow-soft: 0 6px 20px rgba(0,0,0,0.08);
+  --shadow-card: 0 8px 20px rgba(0,0,0,0.08);
+  --shadow-ring: 0 0 0 3px rgba(238, 43, 108, 0.2);
+}
+
+.topbar {
+  background: linear-gradient(90deg, rgba(255, 235, 245, 0.95), rgba(240, 240, 255, 0.95));
+  border: 1px solid rgba(238, 43, 108, 0.15);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.05);
+  color: #2c1f38;
+}
+.topbar h1 {
+  color: #b3005f;
+}
+.topbar p {
+  color: #5f4c6f;
+}
+.app { background: #fff; padding: 14px; }
+.card { background: #fff; border: 1px solid #eee; box-shadow: 0 8px 28px rgba(0,0,0,0.04); }
+.card.glass { background: rgba(255,255,255,0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.45); }
+.uploader label { color: #514d55; }
+.uploader input[type='text'], .uploader input[type='file'] { background: #fff; border: 1px solid #e4e1ea; color: #2e2a3a; }
+.uploader button { color: #2f1b45; }
+.uploader .dropzone { color: #7a6e84; border-color: rgba(238, 43, 108, 0.25); background: linear-gradient(180deg, rgba(238,43,108,.06), rgba(255,255,255,.45)); }
+.uploader .dropzone:hover { border-color: rgba(238, 43, 108, 0.38); }
+.posts-head h2 { color: #2b1a37; }
+.posts-head small, .posts-head span { color: #6d6179; }
+.post { background: #fff; border: 1px solid #f0edf4; }
+.post:hover { box-shadow: 0 8px 22px rgba(0,0,0,0.08); }
+.post img { background: #f7f5fb; }
+.meta strong { color: #1f1a2a; }
+.meta small { color: #756f80; }
+.tags span { background: #f6f1ff; color: #5a3a92; border: 1px solid #ebdfef; }
+.drop-text { font-size: .85rem; font-weight: 700; }
+.drop-hint { font-size: .7rem; margin-top: 4px; color: #9a8ba6; letter-spacing: .3px; text-transform: uppercase; }
+.hidden-file { display: none; }
+.top-left { display: flex; align-items: center; gap: 10px; }
+.logo-circle { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(180deg, #ffe2ef, #f4c9dc); color: #8a2a62; font-weight: 800; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+.topbar .icon-btn { border: 0; background: #fff; border-radius: 10px; width: 38px; height: 38px; color: #b0367f; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
+.posts-head { display: flex; justify-content: space-between; align-items: baseline; }
+.view-all { font-size: .75rem; color: #b63179; font-weight: 700; }
+.empty { margin: 10px 0; color: #6e6178; }
+
+/* ==== App Shell ========================================================= */
+.app {
+  width: min(100%, 900px);
+  margin: 0 auto;
+  padding: 18px;
+}
+
+/* ==== Top Bar (ヘッダ帯: グラデ&軽いガラス質感) ========================== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  background:
+    linear-gradient(90deg,
+      rgba(238, 43, 108, 0.10) 0%,
+      rgba(230, 230, 250, 0.14) 50%,
+      rgba(238, 43, 108, 0.10) 100%);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  border: 1px solid rgba(238, 43, 108, 0.14);
+  backdrop-filter: var(--backdrop);
+  -webkit-backdrop-filter: var(--backdrop);
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  letter-spacing: .2px;
+  color: var(--primary);
+  font-weight: 800;
+}
+
+.topbar p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.pill {
+  background: #2f1c66;
+  color: #fff;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-weight: 700;
+  font-size: .8rem;
+  box-shadow: inset 0 -1px 0 rgba(255,255,255,.12);
+}
+
+/* 通知アイコンなどが .topbar 内にある場合のボタン */
+.topbar .icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--primary);
+  transition: transform .15s ease, background .2s ease, border-color .2s ease;
+}
+.topbar .icon-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(255,255,255,0.10);
+  border-color: rgba(255,255,255,0.16);
+}
+.topbar .icon-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-ring);
+}
+
+/* ==== Card =============================================================== */
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0)) , var(--card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  margin-bottom: 16px;
+  padding: 14px;
+  box-shadow: var(--shadow-card);
+}
+
+/* === Glass-like variant (uploaderの外枠イメージ) === */
+.card.glass {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02))
+    , rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: var(--backdrop);
+  -webkit-backdrop-filter: var(--backdrop);
+}
+
+/* ==== Uploader =========================================================== */
+.uploader form {
+  display: grid;
+  gap: 10px;
+}
+
+.uploader .dropzone {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: var(--radius-lg);
+  border: 2px dashed rgba(238, 43, 108, 0.24);
+  background:
+    radial-gradient(1200px 100px at 50% 0%,
+      rgba(238, 43, 108, 0.07) 0%, transparent 65%)
+    , var(--accent-pink-veil);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: rgba(238, 43, 108, 0.7);
+  transition: border-color .2s ease, background .25s ease, transform .18s ease;
+  overflow: hidden;
+}
+.uploader .dropzone:hover {
+  border-color: rgba(238, 43, 108, 0.38);
+  background:
+    radial-gradient(1200px 100px at 50% 0%,
+      rgba(238, 43, 108, 0.10) 0%, transparent 65%)
+    , rgba(238, 43, 108, 0.10);
+  transform: translateY(-1px);
+}
+.uploader .dropzone .hint {
+  font-size: .86rem;
+  font-weight: 600;
+  opacity: .9;
+}
+
+/* Labels & Inputs */
+.uploader label {
+  font-size: .9rem;
+  color: var(--muted-2);
+  font-weight: 600;
+}
+.uploader input[type='text'],
+.uploader input[type='file'] {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid #444;
+  background: #111;
+  color: #f5f5f5;
+  padding: 10px 12px;
+  transition: border-color .18s ease, box-shadow .18s ease, background .2s ease;
+}
+.uploader input::placeholder {
+  color: rgba(238, 43, 108, .55);
+}
+.uploader input:focus-visible {
+  outline: none;
+  border-color: rgba(238, 43, 108, 0.65);
+  box-shadow: var(--shadow-ring);
+}
+
+/* Submit Button: elegant rose */
+.uploader button {
+  border: 0;
+  background: linear-gradient(90deg, #d75a9f, #e89ac7);
+  color: #fff;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-weight: 800;
+  cursor: pointer;
+  letter-spacing: .2px;
+  box-shadow: 0 8px 20px rgba(183, 91, 139, 0.28);
+  transition: transform .08s ease, filter .18s ease, box-shadow .2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.uploader button:hover {
+  filter: brightness(1.03);
+  box-shadow: 0 10px 24px rgba(183, 91, 139, 0.36);
+}
+.uploader button:active {
+  transform: translateY(1px) scale(0.995);
+}
+.uploader button[disabled] {
+  opacity: .75;
+  cursor: not-allowed;
+  filter: grayscale(0.2);
+}
+
+.preview {
+  width: 100%;
+  height: 170px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.4);
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(238, 43, 108, 0.08);
+  margin-bottom: 8px;
+}
+.preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.info { margin: 2px 0 0; color: #b0d8ff; min-height: 1.2rem; }
+
+/* タグピル（例: #Ethereal, #Pastel） */
+.tag-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tag-pills .pill {
+  background: rgba(238, 43, 108, 0.10);
+  color: var(--primary);
+  border: 1px solid rgba(238, 43, 108, 0.20);
+  font-weight: 800;
+  font-size: .73rem;
+  padding: 6px 10px;
+}
+
+/* ==== Posts Section ====================================================== */
+.posts-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.posts-head h2 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #e8e8e8;
+}
+.posts-head span {
+  opacity: .85;
+  font-size: .88rem;
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Grid */
+.grid {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+/* Post Card */
+.post {
+  border: 1px solid var(--line);
+  background: var(--card-2);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: transform .18s ease, box-shadow .22s ease, border-color .18s ease;
+  position: relative;
+  isolation: isolate;
+}
+.post:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+  border-color: rgba(238, 43, 108, 0.28);
+}
+
+.post .media {
+  position: relative;
+  overflow: hidden;
+}
+.post img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+  background: #222;
+  transition: transform .45s ease;
+}
+.post:hover img {
+  transform: scale(1.07);
+}
+
+/* 右上のお気に入りアイコンのスポット */
+.post .fav {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  color: white;
+  text-shadow: 0 2px 6px rgba(0,0,0,.55);
+  font-size: 20px; /* アイコンフォント想定 */
+  z-index: 2;
+}
+
+/* メタ情報 */
+.meta {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+..meta-top { display: flex; justify-content: space-between; align-items: center; gap:8px; margin-bottom: 4px; }
+.meta strong {
+  display: block;
+  font-size: .95rem;
+  letter-spacing: .2px;
+}
+.meta small {
+  color: #746c84;
+}
+.delete-btn {
+  border: 0;
+  background: #f6d4e9;
+  color: #a23f7a;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: .72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s ease, transform .1s ease;
+}
+.delete-btn:hover { background: #efb3d6; transform: translateY(-1px); }
+.delete-btn:active { transform: translateY(0); }
+
+/* タグセット（投稿下のチップ） */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tags span {
+  background: #2f2f2f;
+  color: #d7d7ff;
+  border-radius: 999px;
+  font-size: .72rem;
+  padding: 3px 9px;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* 色バリエ（元UIのFloral/Jewelry/Dreamy/Self-careの雰囲気） */
+.tags .floral   { background: rgba(230, 230, 250, 0.16); color: var(--primary); }
+.tags .jewelry  { background: rgba(255, 192, 203, 0.14); color: #ff7aa8; }
+.tags .dreamy   { background: rgba(173, 216, 230, 0.14); color: #7db7ff; }
+.tags .selfcare { background: rgba(144, 238, 144, 0.14); color: #71d18c; }
+
+/* ==== Bottom Nav（必要なら流用） ======================================== */
+/* ページ下部固定ナビを使う場合のスタイル例（任意） */
+.bottom-nav {
+  position: fixed;
+  inset: auto 0 0 0;
+  background: rgba(18,18,18,0.86);
+  border-top: 1px solid rgba(238, 43, 108, 0.14);
+  backdrop-filter: var(--backdrop);
+  -webkit-backdrop-filter: var(--backdrop);
+  z-index: 50;
+}
+.bottom-nav .bar {
+  display: flex;
+  gap: 10px;
+  padding: 10px 16px 14px;
+  width: min(100%, 900px);
+  margin: 0 auto;
+}
+.bottom-nav a {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: rgba(238, 43, 108, 0.48);
+  text-decoration: none;
+  font-size: .78rem;
+}
+.bottom-nav a.active {
+  color: var(--primary);
+  font-weight: 700;
+}
+.bottom-nav .fab {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--primary), #ff6b9d);
+  border-radius: 999px;
+  color: white;
+  box-shadow: 0 10px 28px rgba(238, 43, 108, 0.28);
+}
+
+/* ==== Utilities ========================================================== */
+.hr {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+  border: none;
+  margin: 12px 0;
+}
+
+.muted { color: var(--muted); }
+
+/* ==== Responsive ========================================================= */
+@media (max-width: 760px) {
+  .topbar { flex-direction: column; align-items: flex-start; }
+  .post img { height: 180px; }
+}
+
+/* 小さめ端末でカードの密度を少し上げる */
+@media (max-width: 420px) {
+  .app { padding: 14px; }
+  .grid { gap: 10px; }
+}

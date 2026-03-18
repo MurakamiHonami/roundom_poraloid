@@ -1,0 +1,485 @@
+/* 1) ライトをデフォルト（何も付けなくてもライト） */
+:root {
+  color-scheme: light;
+  --text: #6b6375;
+  --text-h: #08060d;
+  --bg: #fff;
+  --border: #e5e4e7;
+  --code-bg: #f4f3ec;
+  --accent: #aa3bff;
+  --accent-bg: rgba(255, 255, 255, 0.1);
+  --accent-border: rgba(255, 255, 255, 0.5);
+  --social-bg: rgba(244, 243, 236, 0.5);
+  --shadow:
+    rgba(0, 0, 0, 0.1) 0 10px 15px -3px,
+    rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+}
+
+/* 2) ダークはクラスで切替（将来トグルに使える） */
+.theme-dark {
+  color-scheme: dark;
+  --text: #9ca3af;
+  --text-h: #0f1115; /* ダーク地での濃色要素向けに調整してもOK */
+  --bg: #16171d;
+  --border: #2e303a;
+  --code-bg: #1f2028;
+  --accent: #c084fc;
+  --accent-bg: rgba(192, 132, 252, 0.15);
+  --accent-border: rgba(192, 132, 252, 0.5);
+  --social-bg: rgba(47, 48, 58, 0.5);
+  --shadow:
+    rgba(0, 0, 0, 0.4) 0 10px 15px -3px,
+    rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+}
+
+/* 3) OSダークに自動追従させたい場合のみ下記を有効化（任意）
+@media (prefers-color-scheme: dark) {
+  :root:not(.theme-light) {
+    all: initial;           // ← 初期化は慎重に。影響が大きいので通常は使わず
+  }
+}
+*/
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #9ca3af;
+    --text-h: #f3f4f6;
+    --bg: #16171d;
+    --border: #2e303a;
+    --code-bg: #1f2028;
+    --accent: #c084fc;
+    --accent-bg: rgba(192, 132, 252, 0.15);
+    --accent-border: rgba(192, 132, 252, 0.5);
+    --social-bg: rgba(47, 48, 58, 0.5);
+    --shadow:
+      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  }
+
+  #social .button-icon {
+    filter: invert(1) brightness(2);
+  }
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  width: 1126px;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  border-inline: 1px solid var(--border);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+h1,
+h2 {
+  font-family: var(--heading);
+  font-weight: 500;
+  color: var(--text-h);
+}
+
+h1 {
+  font-size: 56px;
+  letter-spacing: -1.68px;
+  margin: 32px 0;
+  @media (max-width: 1024px) {
+    font-size: 36px;
+    margin: 20px 0;
+  }
+}
+h2 {
+  font-size: 24px;
+  line-height: 118%;
+  letter-spacing: -0.24px;
+  margin: 0 0 8px;
+  @media (max-width: 1024px) {
+    font-size: 20px;
+  }
+}
+p {
+  margin: 0;
+}
+
+code,
+.counter {
+  font-family: var(--mono);
+  display: inline-flex;
+  border-radius: 4px;
+  color: var(--text-h);
+}
+
+code {
+  font-size: 15px;
+  line-height: 135%;
+  padding: 4px 8px;
+  background: var(--code-bg);
+}
+
+/* =========================================================
+   IZ*ONE Dreams - Accent-aware UI layer (uses your tokens)
+   ========================================================= */
+
+/* App shell */
+.app {
+  width: min(100%, 900px);
+  margin: 0 auto;
+  padding: 18px;
+  text-align: left;
+}
+
+/* ===== Topbar：グラデ＋軽いガラス質感（変数対応） ===== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 16px;
+  padding: 14px;
+  border-radius: 14px;
+
+  background:
+    linear-gradient(90deg,
+      color-mix(in oklab, var(--accent) 18%, transparent) 0%,
+      color-mix(in oklab, var(--text) 8%, transparent) 50%,
+      color-mix(in oklab, var(--accent) 18%, transparent) 100%);
+  border: 1px solid color-mix(in oklab, var(--accent-border) 60%, var(--border));
+  backdrop-filter: blur(10px) saturate(115%);
+  -webkit-backdrop-filter: blur(10px) saturate(115%);
+  box-shadow: var(--shadow);
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.3vw, 1.3rem);
+  font-weight: 800;
+  letter-spacing: .2px;
+  color: var(--accent);
+}
+
+.topbar p {
+  margin: 2px 0 0;
+  color: var(--text);
+  opacity: .9;
+  font-size: .9rem;
+}
+
+.pill {
+  background: color-mix(in oklab, var(--accent-bg) 80%, var(--bg));
+  color: var(--text-h);
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-weight: 700;
+  font-size: .8rem;
+}
+
+/* アイコンボタン（通知など） */
+.topbar .icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 40px; height: 40px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--social-bg) 60%, var(--bg));
+  border: 1px solid var(--border);
+  color: var(--accent);
+  transition: transform .15s ease, background .2s ease, border-color .2s ease;
+}
+.topbar .icon-btn:hover {
+  transform: translateY(-1px);
+  background: color-mix(in oklab, var(--social-bg) 90%, var(--bg));
+  border-color: var(--accent-border);
+}
+.topbar .icon-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 35%, transparent);
+}
+
+/* ===== Card / Glass ===== */
+.card {
+  background:
+    linear-gradient(180deg,
+      color-mix(in oklab, var(--bg) 96%, transparent),
+      color-mix(in oklab, var(--bg) 92%, transparent))
+    ;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+
+.card.glass {
+  background:
+    linear-gradient(180deg,
+      color-mix(in oklab, var(--accent-bg) 40%, var(--bg)),
+      color-mix(in oklab, var(--accent-bg) 10%, var(--bg)));
+  border: 1px solid color-mix(in oklab, var(--accent-border) 60%, var(--border));
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+}
+
+/* ===== Uploader ===== */
+.uploader form { display: grid; gap: 10px; }
+
+.uploader .dropzone {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: 14px;
+  border: 2px dashed color-mix(in oklab, var(--accent) 45%, var(--border));
+  background:
+    radial-gradient(900px 120px at 50% 0%,
+      color-mix(in oklab, var(--accent-bg) 90%, transparent) 0%,
+      transparent 65%)
+    , color-mix(in oklab, var(--accent-bg) 65%, var(--bg));
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: color-mix(in oklab, var(--accent) 75%, var(--text));
+  transition: border-color .2s ease, background .25s ease, transform .18s ease;
+  overflow: hidden;
+}
+.uploader .dropzone:hover {
+  border-color: color-mix(in oklab, var(--accent) 70%, var(--border));
+  background:
+    radial-gradient(900px 120px at 50% 0%,
+      color-mix(in oklab, var(--accent-bg) 100%, transparent) 0%,
+      transparent 65%)
+    , color-mix(in oklab, var(--accent-bg) 80%, var(--bg));
+  transform: translateY(-1px);
+}
+
+.uploader label {
+  font-size: .9rem;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.uploader input[type='text'],
+.uploader input[type='file'] {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--bg) 96%, transparent);
+  color: var(--text-h);
+  padding: 10px 12px;
+  transition: border-color .18s ease, box-shadow .18s ease, background .2s ease;
+}
+.uploader input::placeholder {
+  color: color-mix(in oklab, var(--accent) 55%, var(--text));
+}
+.uploader input:focus-visible {
+  outline: none;
+  border-color: var(--accent-border);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 35%, transparent);
+}
+
+.uploader button {
+  border: 0;
+  background:
+    linear-gradient(90deg,
+      color-mix(in oklab, var(--accent) 22%, #d4af37),
+      color-mix(in oklab, var(--accent) 10%, #f0c040));
+  color: #111;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-weight: 800;
+  cursor: pointer;
+  letter-spacing: .2px;
+  box-shadow: 0 8px 20px rgba(240, 192, 64, 0.25);
+  transition: transform .08s ease, filter .18s ease, box-shadow .2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.uploader button:hover {
+  filter: brightness(1.03);
+  box-shadow: 0 10px 24px rgba(240, 192, 64, 0.32);
+}
+.uploader button:active { transform: translateY(1px) scale(0.995); }
+.uploader button[disabled] { opacity: .75; cursor: not-allowed; filter: grayscale(0.2); }
+
+.info { margin-top: 2px; color: color-mix(in oklab, #b0d8ff 90%, var(--text)); min-height: 1.2rem; }
+
+/* タグピル（例: #Ethereal, #Pastel） */
+.tag-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tag-pills .pill {
+  background: var(--accent-bg);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+  font-weight: 800;
+  font-size: .73rem;
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+
+/* ===== Posts（Recent Aesthetics） ===== */
+.posts-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.posts-head h2 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--text-h);
+}
+.posts-head span {
+  opacity: .9;
+  font-size: .88rem;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Grid */
+.grid {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+/* Post Card */
+.post {
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--bg) 92%, transparent);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform .18s ease, box-shadow .22s ease, border-color .18s ease;
+  position: relative;
+  isolation: isolate;
+}
+.post:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px color-mix(in oklab, var(--accent) 24%, transparent);
+  border-color: var(--accent-border);
+}
+
+.post .media { position: relative; overflow: hidden; }
+.post img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+  background: color-mix(in oklab, var(--bg) 80%, #222);
+  transition: transform .45s ease;
+}
+.post:hover img { transform: scale(1.07); }
+
+/* 右上の♡など */
+.post .fav {
+  position: absolute;
+  top: 8px; right: 8px;
+  color: white;
+  text-shadow: 0 2px 6px rgba(0,0,0,.55);
+  font-size: 20px; /* アイコンフォント・SVG前提 */
+  z-index: 2;
+}
+
+/* メタ情報 */
+.meta {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.meta strong {
+  display: block;
+  font-size: .95rem;
+  letter-spacing: .2px;
+  color: var(--text-h);
+}
+.meta small { color: var(--text); }
+
+/* タグ群（投稿下のチップ） */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tags span {
+  background: color-mix(in oklab, var(--bg) 88%, var(--social-bg));
+  color: color-mix(in oklab, var(--text-h) 75%, var(--text));
+  border-radius: 999px;
+  font-size: .72rem;
+  padding: 3px 9px;
+  border: 1px solid var(--border);
+}
+
+/* カラーバリエの例（任意） */
+.tags .floral   { background: color-mix(in oklab, var(--accent-bg) 60%, var(--bg)); color: var(--accent); }
+.tags .jewelry  { background: color-mix(in oklab, pink 20%, var(--bg));        color: color-mix(in oklab, hotpink 60%, var(--text-h)); }
+.tags .dreamy   { background: color-mix(in oklab, lightblue 22%, var(--bg));   color: color-mix(in oklab, deepskyblue 55%, var(--text-h)); }
+.tags .selfcare { background: color-mix(in oklab, lightgreen 22%, var(--bg));  color: color-mix(in oklab, seagreen 60%, var(--text-h)); }
+
+/* ===== Bottom Nav（任意で使用） ===== */
+.bottom-nav {
+  position: fixed;
+  inset: auto 0 0 0;
+  background: color-mix(in oklab, var(--bg) 86%, var(--social-bg));
+  border-top: 1px solid var(--border);
+  backdrop-filter: blur(10px) saturate(115%);
+  -webkit-backdrop-filter: blur(10px) saturate(115%);
+  z-index: 50;
+}
+.bottom-nav .bar {
+  display: flex;
+  gap: 10px;
+  padding: 10px 16px 14px;
+  width: min(100%, 900px);
+  margin: 0 auto;
+}
+.bottom-nav a {
+  flex: 1 1 0;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  color: color-mix(in oklab, var(--accent) 48%, var(--text));
+  text-decoration: none;
+  font-size: .78rem;
+}
+.bottom-nav a.active {
+  color: var(--accent);
+  font-weight: 700;
+}
+.bottom-nav .fab {
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--accent), color-mix(in oklab, var(--accent) 60%, hotpink));
+  border-radius: 999px;
+  color: white;
+  box-shadow: 0 10px 28px color-mix(in oklab, var(--accent) 34%, transparent);
+}
+
+/* ===== Utilities ===== */
+.hr {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--text) 18%, transparent), transparent);
+  border: none;
+  margin: 12px 0;
+}
+.muted { color: var(--text); opacity: .9; }
+
+/* ===== Responsive ===== */
+@media (max-width: 760px) {
+  .topbar { flex-direction: column; align-items: flex-start; }
+  .post img { height: 180px; }
+}
+@media (max-width: 420px) {
+  .app { padding: 14px; }
+  .grid { gap: 10px; }
+}

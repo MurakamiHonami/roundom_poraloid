@@ -1,0 +1,8 @@
+flask
+flask-cors
+sqlalchemy
+pillow
+opencv-python
+numpy
+python-multipart
+gunicorn
